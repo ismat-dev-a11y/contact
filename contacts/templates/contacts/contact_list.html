@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacts List</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background-color: #f8fafc; padding: 40px 20px; display: flex; justify-content: center; }
+        .wrapper { width: 100%; max-width: 500px; }
+
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        h2 { color: #1e293b; font-size: 28px; }
+
+        .add-btn {
+            background-color: #10b981; color: white; text-decoration: none;
+            padding: 10px 20px; border-radius: 8px; font-weight: 600; font-size: 14px;
+            transition: 0.3s; box-shadow: 0 4px 6px -1px rgba(16, 185, 129, 0.2);
+        }
+        .add-btn:hover { background-color: #059669; transform: translateY(-2px); }
+
+        ul { list-style: none; }
+        .contact-item {
+            background: white; margin-bottom: 12px; padding: 16px; border-radius: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: 1px solid #e2e8f0;
+            transition: 0.2s;
+        }
+        .contact-item:hover { transform: scale(1.01); box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+
+        .info b { display: block; color: #334155; font-size: 16px; }
+        .info span { color: #64748b; font-size: 14px; }
+
+        .delete-btn {
+            text-decoration: none; background: #fee2e2; width: 35px; height: 35px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; transition: 0.3s;
+        }
+        .delete-btn:hover { background: #fecaca; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <div class="header">
+        <h2>Contacts</h2>
+        <a href="/add/" class="add-btn">+ New Contact</a>
+    </div>
+
+    <ul>
+        {% for c in contacts %}
+        <li class="contact-item">
+            <div class="info">
+                <b>{{ c.name }}</b>
+                <span>{{ c.phone }}</span>
+            </div>
+            <a href="/delete/{{ c.id }}/" class="delete-btn" title="O'chirish">❌</a>
+        </li>
+        {% empty %}
+        <p style="text-align: center; color: #94a3b8;">Hozircha kontaktlar yo'q.</p>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
